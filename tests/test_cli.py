@@ -91,11 +91,8 @@ def test_resume_mismatch_is_refused(tmp_path, capsys, extra):
 ])
 def test_bad_arguments_give_a_short_error(tmp_path, bad):
     out = tmp_path / "out.json"
-    args = {"--fee": "200", "--days": "10", "--seed": "0"}
-    args[bad[0]] = bad[1]
-    flat = [x for kv in args.items() for x in kv] + [bad[0], bad[1]] * (bad[0] not in
-                                                                         ("--fee", "--days",
-                                                                          "--seed"))
+    args = {"--fee": "200", "--days": "10", "--seed": "0", bad[0]: bad[1]}
+    flat = [part for flag_value in args.items() for part in flag_value]
     result = run("train", *flat, "--out", str(out))
     assert result.returncode != 0
     assert "error" in result.stderr and "Traceback" not in result.stderr
