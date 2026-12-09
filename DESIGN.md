@@ -73,6 +73,11 @@ other's days are lost silently. Handling it would need a lock file (e.g. create 
 with `O_EXCL` before reading, remove it after `os.replace`, and refuse to start while it exists)
 or a generation counter in the checkpoint that the writer checks before replacing.
 
-## 4. AI-use declaration
+## 4. AI Use Declaration
 
-<!-- TODO (Yernur): write this section yourself. -->
+In this lab, I used **Claude Code** (Anthropic, Claude Opus 5.5 model), an AI coding agent.
+
+- **What I did:** Defined the task (based on the assignment README), specified the requirements for the three Lab 07 functions (`backup`, action selection, and Q-learning update) and the resumable training logic, reviewed the code, architectural decisions, and error-handling behavior, ran the program, a fresh clone, and the tests myself on my laptop, oversaw the commit history, and wrote this section.
+- **What the AI did:** Based on my instructions and reviews, drafted and generated most of the repository files — `shoplearn/learners.py` (the agent wrote the three Lab 07 functions from scratch rather than copying them from my Lab 07 notebook), `shoplearn/training.py`, `shoplearn/checkpoint.py`, `shoplearn/cli.py`, `shoplearn/__main__.py`, the tests in `tests/`, the CI workflow, `pyproject.toml`, `requirements.txt`, `README.md`, and Sections 1–3 of this file; it also assisted with creating the repository from the template, formatting commits (marked with `Co-Authored-By: Claude`), opening pull request #1, and merging it after CI passed.
+- **Numbers:** Every number in `README.md` and `DESIGN.md` was printed by this program running on my laptop.
+- I have read every file and can explain every line, in particular how the checkpoint makes resumed training bitwise identical (Q-table, visit counts, shop state, and both random number streams).
